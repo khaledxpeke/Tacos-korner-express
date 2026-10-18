@@ -271,12 +271,6 @@ function OrderDialog({ entry, onClose }: { entry: LedgerEntry; onClose: () => vo
           ) : (
             <p className="text-sm text-text-body">Le détail de cette commande n’est plus disponible.</p>
           )}
-          {order?.note && (
-            <p className="rounded-2xl bg-primary-bg px-3 py-2 text-sm text-text">
-              <span className="font-semibold">Note : </span>
-              {order.note}
-            </p>
-          )}
           <div className="flex items-end justify-between border-t border-border pt-3">
             <div>
               <p className="text-[11px] font-semibold tracking-wide text-text-muted uppercase">

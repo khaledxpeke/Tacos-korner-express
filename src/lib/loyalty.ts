@@ -33,7 +33,6 @@ export type LedgerOrder = {
   currency: string;
   pack: string;
   method: string;
-  note: string;
   items: LedgerOrderItem[];
 };
 
