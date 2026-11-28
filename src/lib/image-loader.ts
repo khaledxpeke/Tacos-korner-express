@@ -1,24 +1,11 @@
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
- * The site is served under /order. Next's optimizer fetches the path in `url`
- * as-is, so a public file must be requested as /order/images/... or the
- * dashboard answers with HTML and the logo fails.
+ * Local files live under /order on the menu site. A custom loader cannot call
+ * /_next/image, because Next disables that route unless the loader is "default".
+ * Serve the file directly. Remote URLs are already absolute and stay as they are.
  */
-export default function imageLoader({
-  src,
-  width,
-  quality,
-}: {
-  src: string;
-  width: number;
-  quality?: number;
-}) {
-  const value = src.startsWith("/") && base && !src.startsWith(`${base}/`) ? `${base}${src}` : src;
-  const params = new URLSearchParams({
-    url: value,
-    w: String(width),
-    q: String(quality ?? 75),
-  });
-  return `${base}/_next/image?${params.toString()}`;
+export default function imageLoader({ src }: { src: string; width: number; quality?: number }) {
+  if (src.startsWith("/") && base && !src.startsWith(`${base}/`)) return `${base}${src}`;
+  return src;
 }
