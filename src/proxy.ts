@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const loyaltyPages = new Set(["login", "signup", "points", "link"]);
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   if (process.env.LOYALTY_ROOT !== "1") return NextResponse.next();
 
   const { pathname } = request.nextUrl;
