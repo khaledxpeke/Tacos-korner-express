@@ -2,13 +2,23 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3300
 
 const TOKEN_KEY = "loyaltyToken";
 
-export const loyaltyRoutes = {
-  home: "/fidelite",
-  login: "/fidelite/login",
-  signup: "/fidelite/signup",
-  points: "/fidelite/points",
-  link: (session: string) => `/fidelite/link?session=${encodeURIComponent(session)}`,
-};
+const loyaltyAtRoot = process.env.NEXT_PUBLIC_LOYALTY_ROOT === "1";
+
+export const loyaltyRoutes = loyaltyAtRoot
+  ? {
+      home: "/",
+      login: "/login",
+      signup: "/signup",
+      points: "/points",
+      link: (session: string) => `/link?session=${encodeURIComponent(session)}`,
+    }
+  : {
+      home: "/fidelite",
+      login: "/fidelite/login",
+      signup: "/fidelite/signup",
+      points: "/fidelite/points",
+      link: (session: string) => `/fidelite/link?session=${encodeURIComponent(session)}`,
+    };
 
 export type LoyaltyAccount = {
   userId: string;

@@ -1,12 +1,15 @@
 import type { NextConfig } from "next";
 
-// The backoffice stays at https://dev.layafood.com/. This site is served beside it.
-const basePath = "/order";
+// Beside the dashboard the site stays under /order.
+// LOYALTY_ROOT=1 is the fidelite.layafood.com build: no /order prefix.
+const loyaltyRoot = process.env.LOYALTY_ROOT === "1";
+const basePath = loyaltyRoot ? "" : "/order";
 
 const nextConfig: NextConfig = {
-  basePath,
+  ...(basePath ? { basePath } : {}),
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_LOYALTY_ROOT: loyaltyRoot ? "1" : "",
   },
   images: {
     remotePatterns: [
